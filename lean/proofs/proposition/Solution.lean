@@ -2,13 +2,13 @@ import Target
 import Mathlib.Data.List.Sort
 import Mathlib.Tactic
 
-private lemma foldl_max_eq (l : List Nat) (init : Nat) :
-    l.foldl max init = max init (l.foldl max 0) := by
-  induction l generalizing init with
+private lemma foldl_max_eq (l : List Nat) (acc : Nat) :
+    l.foldl max acc = max acc (l.foldl max 0) := by
+  induction l generalizing acc with
   | nil => simp
   | cons a t ih =>
     simp only [List.foldl_cons]
-    rw [ih (max init a), ih (max 0 a), Nat.zero_max, max_assoc]
+    rw [ih (max acc a), ih (max 0 a), Nat.zero_max, max_assoc]
 
 private lemma le_leader_of_mem {b : List Nat} {x : Nat} (hx : x ∈ b) :
     x ≤ Kagey53.leader b := by
